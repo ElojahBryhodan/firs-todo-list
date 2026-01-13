@@ -1,0 +1,220 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: #f6f7fb;
+    color: #111;
+}
+
+
+.add-task {
+    display: flex;
+    gap: 10px;              
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+    width: 100%;
+}
+
+#inputTask {
+    width: 100%;
+    max-width: 360px;
+    padding: 12px 16px;
+    margin-top: 24px;
+    font-size: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#inputTask::placeholder {
+    color: #9aa0a6;
+}
+
+#inputTask:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+#button {
+    padding: 12px 18px;
+    margin-top: 24px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: #4f46e5;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+
+#button:hover {
+    background: #4338ca;
+}
+
+#button:active {
+    transform: translateY(1px);
+}
+
+#button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #a5a2f6;
+}
+
+
+table {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+thead {
+    background: #f2f4f8;
+}
+
+thead td {
+    padding: 14px 18px;
+    font-weight: 700;
+    font-size: 16px;
+    color: #2b2f36;
+    text-transform: lowercase;
+}
+
+thead td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+tbody tr {
+    border-top: 1px solid #eef0f4;
+    transition: background 0.15s ease;
+}
+
+tbody tr:hover {
+    background: #fafbff;
+}
+
+tbody td {
+    padding: 12px 18px;
+    font-size: 15px;
+    color: #3a3f47;
+}
+
+tbody td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+
+tbody:empty::before {
+    content: "Поки задач нема. Додай щось, окрім \"поїсти\".";
+    display: block;
+    padding: 16px 18px;
+    color: #7b8190;
+}
+/* ===== Checkbox ===== */
+#check {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #4f46e5;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-grid;
+    place-content: center;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#check::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    transform: scale(0);
+    transition: transform 0.15s ease;
+    background: #fff;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+}
+
+#check:checked {
+    background: #4f46e5;
+}
+
+#check:checked::before {
+    transform: scale(1);
+}
+
+/* ===== Completed task ===== */
+#completed {
+    color: #9aa0a6;
+    text-decoration: line-through;
+}
+/* ===== Control panel ===== */
+#controlPanel {
+    max-width: 520px;
+    margin: 18px auto 0;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* ===== Buttons ===== */
+#controlPanel button {
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 1px solid #e0e2eb;
+    background: #f6f7fb;
+    color: #2b2f36;
+    cursor: pointer;
+    transition: 
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.1s ease;
+}
+
+/* Hover */
+#controlPanel button:hover {
+    background: #eef0ff;
+}
+
+/* Active */
+#controlPanel button:active {
+    transform: translateY(1px);
+}
+
+/* Specific buttons */
+#completedTask {
+    border-color: #c7c9f7;
+}
+
+#notCompleted {
+    border-color: #c7c9f7;
+}
+
+#clear {
+    border-color: #f3c6c6;
+    color: #b42318;
+}
+
+#clear:hover {
+    background: #ffecec;
+}
+

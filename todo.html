@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="todo.css">
+</head>
+<body>
+    <table gap="10px">
+        <thead>
+            <tr>
+                <td>
+                    список задач
+                </td>
+                <td id="ptsTask">
+                    0
+                </td>
+            </tr>
+        </thead>
+        <tbody id="tBody">
+
+        </tbody>
+    </table>
+
+    <div id="controlPanel">
+        <button id="completedTask">виконані</button>
+        <button id="notCompleted">не виконані</button>
+        <button id="All">показати всі</button>
+        <button id="clear"> очистити виконані </button>
+    </div>
+
+   <div class="add-task">
+    <input type="text" id="inputTask" name="task" placeholder="введіть вашу задачу...">
+
+    <button id="button">додати</button>
+
+    <script src="todo.js"></script>
+    </div>
+</body>
+</html>
